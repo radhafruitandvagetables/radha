@@ -1,0 +1,458 @@
+[
+  {
+    "id": 1,
+    "name_hi": "नया आलू",
+    "name_en": "New Potato",
+    "category": "vegetables"
+  },
+  {
+    "id": 2,
+    "name_hi": "पुराना आलू",
+    "name_en": "Old Potato",
+    "category": "vegetables"
+  },
+  {
+    "id": 3,
+    "name_hi": "प्याज",
+    "name_en": "Onion",
+    "category": "vegetables"
+  },
+  {
+    "id": 4,
+    "name_hi": "टमाटर",
+    "name_en": "Tomato",
+    "category": "vegetables"
+  },
+  {
+    "id": 5,
+    "name_hi": "बैंगन",
+    "name_en": "Brinjal",
+    "category": "vegetables"
+  },
+  {
+    "id": 6,
+    "name_hi": "भिंडी",
+    "name_en": "Okra",
+    "category": "vegetables"
+  },
+  {
+    "id": 7,
+    "name_hi": "लौकी",
+    "name_en": "Bottle Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 8,
+    "name_hi": "तुरई",
+    "name_en": "Ridge Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 9,
+    "name_hi": "करेला",
+    "name_en": "Bitter Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 10,
+    "name_hi": "कद्दू",
+    "name_en": "Pumpkin",
+    "category": "vegetables"
+  },
+  {
+    "id": 11,
+    "name_hi": "टिंडा",
+    "name_en": "Apple Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 12,
+    "name_hi": "परवल",
+    "name_en": "Pointed Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 13,
+    "name_hi": "गिलकी",
+    "name_en": "Sponge Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 14,
+    "name_hi": "कुंदरू",
+    "name_en": "Ivy Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 15,
+    "name_hi": "अरबी",
+    "name_en": "Taro Root",
+    "category": "vegetables"
+  },
+  {
+    "id": 16,
+    "name_hi": "शकरकंद",
+    "name_en": "Sweet Potato",
+    "category": "vegetables"
+  },
+  {
+    "id": 17,
+    "name_hi": "जिमीकंद (सूरन)",
+    "name_en": "Elephant Foot Yam",
+    "category": "vegetables"
+  },
+  {
+    "id": 18,
+    "name_hi": "कटहल",
+    "name_en": "Jackfruit",
+    "category": "vegetables"
+  },
+  {
+    "id": 19,
+    "name_hi": "मूली",
+    "name_en": "Radish",
+    "category": "vegetables"
+  },
+  {
+    "id": 20,
+    "name_hi": "गाजर",
+    "name_en": "Carrot",
+    "category": "vegetables"
+  },
+  {
+    "id": 21,
+    "name_hi": "चुकंदर",
+    "name_en": "Beetroot",
+    "category": "vegetables"
+  },
+  {
+    "id": 22,
+    "name_hi": "शलजम",
+    "name_en": "Turnip",
+    "category": "vegetables"
+  },
+  {
+    "id": 23,
+    "name_hi": "पालक",
+    "name_en": "Spinach",
+    "category": "vegetables"
+  },
+  {
+    "id": 24,
+    "name_hi": "मेथी",
+    "name_en": "Fenugreek Leaves",
+    "category": "vegetables"
+  },
+  {
+    "id": 25,
+    "name_hi": "धनिया",
+    "name_en": "Coriander Leaves",
+    "category": "vegetables"
+  },
+  {
+    "id": 26,
+    "name_hi": "पुदीना",
+    "name_en": "Mint Leaves",
+    "category": "vegetables"
+  },
+  {
+    "id": 27,
+    "name_hi": "हरी मिर्च",
+    "name_en": "Green Chilli",
+    "category": "vegetables"
+  },
+  {
+    "id": 28,
+    "name_hi": "लाल मिर्च",
+    "name_en": "Red Chilli",
+    "category": "vegetables"
+  },
+  {
+    "id": 29,
+    "name_hi": "हरी प्याज",
+    "name_en": "Spring Onion",
+    "category": "vegetables"
+  },
+  {
+    "id": 30,
+    "name_hi": "फूलगोभी",
+    "name_en": "Cauliflower",
+    "category": "vegetables"
+  },
+  {
+    "id": 31,
+    "name_hi": "पत्तागोभी",
+    "name_en": "Cabbage",
+    "category": "vegetables"
+  },
+  {
+    "id": 32,
+    "name_hi": "ब्रोकली",
+    "name_en": "Broccoli",
+    "category": "vegetables"
+  },
+  {
+    "id": 33,
+    "name_hi": "शिमला मिर्च",
+    "name_en": "Capsicum",
+    "category": "vegetables"
+  },
+  {
+    "id": 34,
+    "name_hi": "मटर",
+    "name_en": "Green Peas",
+    "category": "vegetables"
+  },
+  {
+    "id": 35,
+    "name_hi": "फ्रेंच बीन्स",
+    "name_en": "French Beans",
+    "category": "vegetables"
+  },
+  {
+    "id": 36,
+    "name_hi": "ग्वार फली",
+    "name_en": "Cluster Beans",
+    "category": "vegetables"
+  },
+  {
+    "id": 37,
+    "name_hi": "बरबटी",
+    "name_en": "Yardlong Beans",
+    "category": "vegetables"
+  },
+  {
+    "id": 38,
+    "name_hi": "सेम",
+    "name_en": "Hyacinth Beans",
+    "category": "vegetables"
+  },
+  {
+    "id": 39,
+    "name_hi": "सहजन की फली",
+    "name_en": "Drumstick",
+    "category": "vegetables"
+  },
+  {
+    "id": 40,
+    "name_hi": "खीरा",
+    "name_en": "Cucumber",
+    "category": "vegetables"
+  },
+  {
+    "id": 41,
+    "name_hi": "ककड़ी",
+    "name_en": "Kakdi Cucumber",
+    "category": "vegetables"
+  },
+  {
+    "id": 42,
+    "name_hi": "पेठा",
+    "name_en": "Ash Gourd",
+    "category": "vegetables"
+  },
+  {
+    "id": 43,
+    "name_hi": "कच्चा केला",
+    "name_en": "Raw Banana",
+    "category": "vegetables"
+  },
+  {
+    "id": 44,
+    "name_hi": "कच्चा पपीता",
+    "name_en": "Raw Papaya",
+    "category": "vegetables"
+  },
+  {
+    "id": 45,
+    "name_hi": "अदरक",
+    "name_en": "Ginger",
+    "category": "vegetables"
+  },
+  {
+    "id": 46,
+    "name_hi": "लहसुन",
+    "name_en": "Garlic",
+    "category": "vegetables"
+  },
+  {
+    "id": 47,
+    "name_hi": "नींबू",
+    "name_en": "Lemon",
+    "category": "vegetables"
+  },
+  {
+    "id": 48,
+    "name_hi": "करी पत्ता",
+    "name_en": "Curry Leaves",
+    "category": "vegetables"
+  },
+  {
+    "id": 49,
+    "name_hi": "मशरूम",
+    "name_en": "Mushroom",
+    "category": "vegetables"
+  },
+  {
+    "id": 50,
+    "name_hi": "स्वीट कॉर्न",
+    "name_en": "Sweet Corn",
+    "category": "vegetables"
+  },
+  {
+    "id": 51,
+    "name_hi": "सेब",
+    "name_en": "Apple",
+    "category": "fruits"
+  },
+  {
+    "id": 52,
+    "name_hi": "केला",
+    "name_en": "Banana",
+    "category": "fruits"
+  },
+  {
+    "id": 53,
+    "name_hi": "अनार",
+    "name_en": "Pomegranate",
+    "category": "fruits"
+  },
+  {
+    "id": 54,
+    "name_hi": "अंगूर",
+    "name_en": "Grapes",
+    "category": "fruits"
+  },
+  {
+    "id": 55,
+    "name_hi": "संतरा",
+    "name_en": "Orange",
+    "category": "fruits"
+  },
+  {
+    "id": 56,
+    "name_hi": "मौसंबी",
+    "name_en": "Sweet Lime",
+    "category": "fruits"
+  },
+  {
+    "id": 57,
+    "name_hi": "पपीता",
+    "name_en": "Papaya",
+    "category": "fruits"
+  },
+  {
+    "id": 58,
+    "name_hi": "अमरूद",
+    "name_en": "Guava",
+    "category": "fruits"
+  },
+  {
+    "id": 59,
+    "name_hi": "चीकू",
+    "name_en": "Sapodilla",
+    "category": "fruits"
+  },
+  {
+    "id": 60,
+    "name_hi": "नाशपाती",
+    "name_en": "Pear",
+    "category": "fruits"
+  },
+  {
+    "id": 61,
+    "name_hi": "तरबूज",
+    "name_en": "Watermelon",
+    "category": "fruits"
+  },
+  {
+    "id": 62,
+    "name_hi": "खरबूजा",
+    "name_en": "Muskmelon",
+    "category": "fruits"
+  },
+  {
+    "id": 63,
+    "name_hi": "आम (मौसमी)",
+    "name_en": "Mango (Seasonal)",
+    "category": "fruits"
+  },
+  {
+    "id": 64,
+    "name_hi": "लीची",
+    "name_en": "Lychee",
+    "category": "fruits"
+  },
+  {
+    "id": 65,
+    "name_hi": "जामुन",
+    "name_en": "Java Plum",
+    "category": "fruits"
+  },
+  {
+    "id": 66,
+    "name_hi": "सीताफल",
+    "name_en": "Custard Apple",
+    "category": "fruits"
+  },
+  {
+    "id": 67,
+    "name_hi": "स्ट्रॉबेरी",
+    "name_en": "Strawberry",
+    "category": "fruits"
+  },
+  {
+    "id": 68,
+    "name_hi": "आड़ू",
+    "name_en": "Peach",
+    "category": "fruits"
+  },
+  {
+    "id": 69,
+    "name_hi": "आलूबुखारा",
+    "name_en": "Plum",
+    "category": "fruits"
+  },
+  {
+    "id": 70,
+    "name_hi": "अंजीर",
+    "name_en": "Fig",
+    "category": "fruits"
+  },
+  {
+    "id": 71,
+    "name_hi": "अनानास",
+    "name_en": "Pineapple",
+    "category": "fruits"
+  },
+  {
+    "id": 72,
+    "name_hi": "नारियल",
+    "name_en": "Coconut",
+    "category": "fruits"
+  },
+  {
+    "id": 73,
+    "name_hi": "कीवी",
+    "name_en": "Kiwi",
+    "category": "fruits"
+  },
+  {
+    "id": 74,
+    "name_hi": "ड्रैगन फ्रूट",
+    "name_en": "Dragon Fruit",
+    "category": "fruits"
+  },
+  {
+    "id": 75,
+    "name_hi": "मीठा नींबू",
+    "name_en": "Sweet Lemon",
+    "category": "fruits"
+  },
+  {
+    "id": 76,
+    "name_hi": "एवोकाडो",
+    "name_en": "Avocado",
+    "category": "fruits"
+  }
+]
