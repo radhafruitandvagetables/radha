@@ -10,6 +10,31 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, x => ({
 let ps = [];
 let orderAlertChannel = null;
 let radhaServiceWorker = null;
+let codEnabled = true;
+
+async function loadCodSetting() {
+  const msg = $('#codSettingMsg');
+  const result = await db.from('store_settings').select('cod_enabled').eq('id', 1).single();
+  if (result.error) {
+    if (msg) msg.textContent = 'COD setting load नहीं हुई: ' + result.error.message + ' — पहले SQL setup चलाएँ।';
+    return;
+  }
+  codEnabled = result.data.cod_enabled !== false;
+  if ($('#codEnabled')) $('#codEnabled').checked = codEnabled;
+  if (msg) msg.textContent = codEnabled ? 'COD अभी चालू है।' : 'COD अभी बंद है।';
+}
+
+$('#saveCodSetting')?.addEventListener('click', async () => {
+  const nextValue = $('#codEnabled').checked;
+  const msg = $('#codSettingMsg');
+  const result = await db.from('store_settings').update({ cod_enabled: nextValue }).eq('id', 1);
+  if (result.error) {
+    msg.textContent = 'Save नहीं हुआ: ' + result.error.message;
+    return;
+  }
+  codEnabled = nextValue;
+  msg.textContent = codEnabled ? 'COD चालू कर दिया गया है।' : 'COD बंद कर दिया गया है।';
+});
 
 async function registerRadhaServiceWorker() {
   if (!('serviceWorker' in navigator)) throw new Error('इस Chrome में Service Worker उपलब्ध नहीं है।');
@@ -37,6 +62,7 @@ async function check() {
 
   $('#login').hidden = true;
   $('#dash').hidden = false;
+  await loadCodSetting();
   await orders();
   await products();
   startOrderAlerts();
