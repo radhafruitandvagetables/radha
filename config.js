@@ -1,4 +1,4 @@
 window.RADHA_CONFIG = {
   url: "https://pxafjpkedagwoqwnyfoi.supabase.co",
-  publishableKey: "sb_publishable_HoiNDrkeZ_wJPG1iN6ETlA_JvowN6du"
+  publishableKey: "sb_publishable_Y76ZKOIzNP8YAkc6QhB5hw_Is89bSsK"
 };
