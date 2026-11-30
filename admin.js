@@ -1,83 +1,52 @@
-
 const c = window.RADHA_CONFIG || {};
-const ok =
-  c.url &&
-  !c.url.includes('PASTE_') &&
-  c.publishableKey &&
-  !c.publishableKey.includes('PASTE_');
-
-const db = ok
-  ? supabase.createClient(c.url, c.publishableKey)
-  : null;
-
+const ok = c.url && !c.url.includes('PASTE_') &&
+  c.publishableKey && !c.publishableKey.includes('PASTE_');
+const db = ok ? supabase.createClient(c.url, c.publishableKey) : null;
 const $ = s => document.querySelector(s);
-
-const esc = s =>
-  String(s ?? '').replace(/[&<>"']/g, x => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[x]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, x => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[x]));
 
 let ps = [];
 let orderAlertChannel = null;
-
-// ---------------- ADMIN LOGIN ----------------
 
 async function check() {
   if (!db) {
     $('#loginMsg').textContent = 'config.js configure करें';
     return;
   }
-
   const { data: { session } } = await db.auth.getSession();
-
   if (!session) return;
 
-  const r = await db
-    .from('profiles')
-    .select('role')
-    .eq('id', session.user.id)
-    .single();
+  const profile = await db.from('profiles')
+    .select('role').eq('id', session.user.id).single();
 
-  if (r.data?.role !== 'admin') {
+  if (profile.error || profile.data?.role !== 'admin') {
     await db.auth.signOut();
-    $('#loginMsg').textContent =
-      'इस यूज़र को Admin अधिकार नहीं हैं';
+    $('#loginMsg').textContent = 'इस यूज़र को Admin अधिकार नहीं हैं';
     return;
   }
 
   $('#login').hidden = true;
   $('#dash').hidden = false;
-
-  await products();
   await orders();
-
+  await products();
   startOrderAlerts();
 }
 
 $('#loginForm').onsubmit = async e => {
   e.preventDefault();
-
   if (!db) {
     $('#loginMsg').textContent = 'config.js configure करें';
     return;
   }
-
   const f = new FormData(e.target);
-
-  const r = await db.auth.signInWithPassword({
+  const result = await db.auth.signInWithPassword({
     email: f.get('email'),
     password: f.get('password')
   });
-
-  if (r.error) {
-    $('#loginMsg').textContent = r.error.message;
-  } else {
-    await check();
-  }
+  if (result.error) $('#loginMsg').textContent = result.error.message;
+  else await check();
 };
 
 $('#logout').onclick = async () => {
@@ -85,287 +54,180 @@ $('#logout').onclick = async () => {
     await db.removeChannel(orderAlertChannel);
     orderAlertChannel = null;
   }
-
   await db.auth.signOut();
   location.reload();
 };
 
-// ---------------- PRODUCTS ----------------
-
 async function products() {
-  const r = await db
-    .from('products')
-    .select('*')
-    .order('name_hi');
-
-  if (r.error) {
-    $('#adminProducts').textContent = r.error.message;
+  const result = await db.from('products').select('*').order('name_hi');
+  if (result.error) {
+    $('#adminProducts').textContent = result.error.message;
     return;
   }
-
-  ps = r.data || [];
-
+  ps = result.data || [];
   $('#adminProducts').innerHTML = ps.map(p => `
     <div>
-      <b>${esc(p.name_hi)}</b>
-      · ₹${p.price ?? '—'}
-      · ${esc(p.unit || '1 kg')}
-      · Stock ${p.stock}
-      · ${p.is_active ? 'Visible' : 'Hidden'}
-
+      <b>${esc(p.name_hi)}</b> · ₹${p.price ?? '—'} · ${esc(p.unit || '1 kg')}
+      · Stock ${esc(p.stock)} · ${p.is_active ? 'Visible' : 'Hidden'}
       <button data-edit="${p.id}">Edit</button>
-      <button data-toggle="${p.id}">
-        ${p.is_active ? 'Hide' : 'Show'}
-      </button>
+      <button data-toggle="${p.id}">${p.is_active ? 'Hide' : 'Show'}</button>
       <button data-delete="${p.id}">Delete</button>
     </div>
   `).join('');
 }
 
 $('#adminProducts').onclick = async e => {
-  const id =
-    e.target.dataset.edit ||
-    e.target.dataset.toggle ||
-    e.target.dataset.delete;
-
-  const p = ps.find(x => String(x.id) === String(id));
-
-  if (!id || !p) return;
+  const id = e.target.dataset.edit || e.target.dataset.toggle || e.target.dataset.delete;
+  const product = ps.find(p => String(p.id) === String(id));
+  if (!id || !product) return;
 
   if (e.target.dataset.edit) {
     const f = $('#productForm');
-
-    ['id', 'name_hi', 'name_en', 'category',
-      'price', 'unit', 'stock'].forEach(k => {
-      f.elements[k].value = p[k] ?? '';
-    });
-
-    f.elements.is_active.checked = p.is_active;
+    ['id', 'name_hi', 'name_en', 'category', 'price', 'unit', 'stock']
+      .forEach(k => f.elements[k].value = product[k] ?? '');
+    f.elements.is_active.checked = product.is_active;
     return;
   }
 
   if (e.target.dataset.toggle) {
-    const r = await db
-      .from('products')
-      .update({ is_active: !p.is_active })
-      .eq('id', id);
-
-    if (r.error) return alert(r.error.message);
-
+    const result = await db.from('products')
+      .update({ is_active: !product.is_active }).eq('id', id);
+    if (result.error) return alert(result.error.message);
     await products();
   }
 
-  if (
-    e.target.dataset.delete &&
-    confirm('Delete करें?')
-  ) {
-    const r = await db
-      .from('products')
-      .delete()
-      .eq('id', id);
-
-    if (r.error) return alert(r.error.message);
-
+  if (e.target.dataset.delete && confirm('Delete करें?')) {
+    const result = await db.from('products').delete().eq('id', id);
+    if (result.error) return alert(result.error.message);
     await products();
   }
 };
 
-// ---------------- SAVE PRODUCT ----------------
-
 $('#productForm').onsubmit = async e => {
   e.preventDefault();
-
   const f = new FormData(e.target);
   const id = f.get('id');
-
   const row = {
     name_hi: f.get('name_hi'),
     name_en: f.get('name_en'),
     category: f.get('category'),
-    price: f.get('price') === ''
-      ? null
-      : +f.get('price'),
+    price: f.get('price') === '' ? null : Number(f.get('price')),
     unit: (f.get('unit') || '1 kg').trim(),
-    stock: +f.get('stock'),
+    stock: Number(f.get('stock')),
     is_active: f.has('is_active')
   };
 
   const file = f.get('image');
-
   if (file?.size) {
-    const path =
-      Date.now() + '-' +
-      file.name.replace(/[^a-z0-9._-]/gi, '_');
-
-    const u = await db.storage
-      .from('product-images')
-      .upload(path, file);
-
-    if (u.error) return alert(u.error.message);
-
-    row.image_url = db.storage
-      .from('product-images')
-      .getPublicUrl(path).data.publicUrl;
+    const path = Date.now() + '-' + file.name.replace(/[^a-z0-9._-]/gi, '_');
+    const upload = await db.storage.from('product-images').upload(path, file);
+    if (upload.error) return alert(upload.error.message);
+    row.image_url = db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
   }
 
-  const r = id
+  const result = id
     ? await db.from('products').update(row).eq('id', id)
     : await db.from('products').insert(row);
 
-  if (r.error) return alert(r.error.message);
-
+  if (result.error) return alert(result.error.message);
   e.target.reset();
   await products();
 };
 
-// ---------------- ORDERS ----------------
-
 async function orders() {
-  const r = await db
-    .from('orders')
+  const result = await db.from('orders')
     .select('*,order_items(*)')
     .order('created_at', { ascending: false });
 
-  if (r.error) {
-    $('#adminOrders').textContent = r.error.message;
+  if (result.error) {
+    $('#adminOrders').textContent = result.error.message;
     return;
   }
 
-  $('#adminOrders').innerHTML =
-    (r.data || []).map(o => `
-      <article>
-        <b>Order #${esc(o.order_number)}</b>
-        · ${esc(o.customer_name)}
-        · ${esc(o.customer_phone)}
-
-        <p>${esc(o.delivery_address)}</p>
-
-        <ul>
-          ${(o.order_items || []).map(i => `
-            <li>
-              ${esc(i.product_name_hi)}
-              × ${i.quantity}
-              ${esc(i.unit)}
-              — ₹${i.line_total}
-            </li>
-          `).join('')}
-        </ul>
-
-        <b>Total ₹${o.subtotal}</b>
-
-        <select data-status="${o.id}">
-          ${[
-            'pending',
-            'confirmed',
-            'preparing',
-            'out_for_delivery',
-            'delivered',
-            'cancelled'
-          ].map(s => `
-            <option ${o.status === s ? 'selected' : ''}>
-              ${s}
-            </option>
-          `).join('')}
-        </select>
-      </article>
-    `).join('') || 'अभी कोई ऑर्डर नहीं';
+  const list = result.data || [];
+  $('#adminOrders').innerHTML = list.map(o => `
+    <article class="order-card">
+      <b>Order #${esc(o.order_number)}</b> · ${esc(o.customer_name)} · ${esc(o.customer_phone)}
+      <p>${esc(o.delivery_address)}</p>
+      <ul>${(o.order_items || []).map(i => `
+        <li>${esc(i.product_name_hi)} × ${esc(i.quantity)} ${esc(i.unit)} — ₹${esc(i.line_total)}</li>
+      `).join('')}</ul>
+      <b>Total ₹${esc(o.subtotal)}</b>
+      <select data-status="${o.id}">
+        ${['pending','confirmed','preparing','out_for_delivery','delivered','cancelled']
+          .map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+      </select>
+    </article>
+  `).join('') || 'अभी कोई ऑर्डर नहीं';
 }
 
 $('#adminOrders').onchange = async e => {
   const id = e.target.dataset.status;
-
   if (!id) return;
-
-  const r = await db
-    .from('orders')
-    .update({ status: e.target.value })
-    .eq('id', id);
-
-  if (r.error) alert(r.error.message);
+  const result = await db.from('orders')
+    .update({ status: e.target.value }).eq('id', id);
+  if (result.error) alert(result.error.message);
 };
 
-// ---------------- NOTIFICATION BUTTON ----------------
-
-const notificationButton = $('#enableNotifications');
-const notificationMsg = $('#notificationMsg');
-
-if (notificationButton) {
-  notificationButton.onclick = async () => {
-    if (!('Notification' in window)) {
-      if (notificationMsg) {
-        notificationMsg.textContent =
-          'इस Chrome में Notifications supported नहीं हैं।';
-      }
-      return;
-    }
-
-    const permission =
-      await Notification.requestPermission();
-
-    if (notificationMsg) {
-      notificationMsg.textContent =
-        permission === 'granted'
-          ? 'Order notifications चालू हैं। Admin Panel खुला रखें।'
-          : 'Notification permission नहीं मिली। Chrome Settings में Allow करें।';
-    }
-  };
-}
-
-// ---------------- LIVE ORDER ALERTS ----------------
+$('#enableNotifications').onclick = async () => {
+  const msg = $('#notificationMsg');
+  if (!('Notification' in window)) {
+    msg.textContent = 'इस browser में notifications उपलब्ध नहीं हैं।';
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  msg.textContent = permission === 'granted'
+    ? 'Browser notification अनुमति मिल गई। Admin Panel खुला रखें।'
+    : 'Permission नहीं मिली। Chrome Site Settings में Notifications को Allow करें।';
+};
 
 function startOrderAlerts() {
   if (!db || orderAlertChannel) return;
 
-  orderAlertChannel = db
-    .channel('radha-admin-new-orders')
-    .on(
-      'postgres_changes',
-      {
-        event: 'INSERT',
-        schema: 'public',
-        table: 'orders'
-      },
-      async payload => {
-        const o = payload.new || {};
+  $('#notificationMsg').textContent =
+    'Live order connection जोड़ा जा रहा है...';
 
-        await orders();
+  orderAlertChannel = db.channel('radha-admin-new-orders')
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'orders'
+    }, async payload => {
+      const order = payload.new || {};
+      $('#newOrderAlert').textContent =
+        `🔔 नया ऑर्डर आया! Order #${order.order_number ?? ''} · ` +
+        `${order.customer_name ?? 'Customer'} · ₹${order.subtotal ?? ''}`;
 
-        if (
-          'Notification' in window &&
-          Notification.permission === 'granted'
-        ) {
-          const n = new Notification(
-            'Radha: नया ऑर्डर मिला!',
-            {
-              body:
-                `Order #${o.order_number ?? ''} · ` +
-                `${o.customer_name ?? 'Customer'} · ` +
-                `₹${o.subtotal ?? ''}`,
-              icon: './favicon.ico',
-              tag: `radha-order-${o.id ?? Date.now()}`
-            }
-          );
+      await orders();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
-          n.onclick = () => {
-            window.focus();
-            n.close();
-          };
-        }
+      if ('Notification' in window && Notification.permission === 'granted') {
+        const notice = new Notification('Radha: नया ऑर्डर मिला!', {
+          body: `Order #${order.order_number ?? ''} · ${order.customer_name ?? 'Customer'} · ₹${order.subtotal ?? ''}`,
+          tag: `radha-order-${order.id ?? Date.now()}`
+        });
+        notice.onclick = () => {
+          window.focus();
+          notice.close();
+        };
       }
-    )
+    })
     .subscribe(status => {
-      console.log('Order notification status:', status);
+      const msg = $('#notificationMsg');
+      if (status === 'SUBSCRIBED') {
+        msg.textContent = 'Live connection चालू है। नया ऑर्डर आते ही ऊपर दिखेगा।';
+      } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        msg.textContent =
+          'Live connection नहीं जुड़ा। Supabase में orders Realtime चालू करना होगा।';
+        console.error('Supabase Realtime status:', status);
+      } else {
+        console.log('Supabase Realtime status:', status);
+      }
     });
 }
 
-// ---------------- CLEANUP ----------------
-
 window.addEventListener('beforeunload', () => {
-  if (orderAlertChannel && db) {
-    db.removeChannel(orderAlertChannel);
-  }
+  if (orderAlertChannel && db) db.removeChannel(orderAlertChannel);
 });
-
-// ---------------- START ADMIN ----------------
 
 check();
