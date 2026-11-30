@@ -2,34 +2,37 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17191d">
+<meta name="theme-color" content="#ffb52e">
 <meta name="description" content="Radha Fruit & Vegetables — ताज़े फल और सब्जियाँ, Free Home Delivery, Airport Chokdi, Varsamedi.">
 <title>Radha | Fruits & Vegetables</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 <header class="topbar">
-  <a class="brand" href="#"><span class="brand-icon">🌿</span><span><b>Radha</b><small>FRUITS & VEGETABLES</small></span></a>
-  <label class="location">📍 Delivering to <b>Airport Chokdi, Varsamedi</b></label>
-  <a class="share" href="https://wa.me/918733042025" aria-label="WhatsApp">☏</a>
+  <a class="brand" href="#top"><span class="brand-icon">🌿</span><span><b>Radha</b><small>FRUITS & VEGETABLES</small></span></a>
+  <div class="delivery-location"><small>Delivering to</small><b>📍 Airport Chokdi, Varsamedi</b><span>Free home delivery</span></div>
+  <a class="profile" href="https://wa.me/918733042025" aria-label="WhatsApp">☏</a>
 </header>
-<div class="mobile-search"><input id="search" type="search" placeholder="Search for fruits and vegetables…"></div>
+<div class="mobile-search"><span>⌕</span><input id="search" type="search" placeholder='Search "tomato", fruits & vegetables'></div>
 <div class="layout">
-  <aside class="sidebar" aria-label="Product categories">
+  <aside class="sidebar" id="categories" aria-label="Product categories">
     <button class="cat active" data-cat="all"><span>🧺</span><b>All</b></button>
-    <button class="cat" data-cat="vegetables"><span>🥦</span><b>Fresh<br>Vegetables</b></button>
-    <button class="cat" data-cat="fruits"><span>🍌</span><b>Fresh<br>Fruits</b></button>
+    <button class="cat" data-cat="vegetables"><span>🥦</span><b>Fresh Vegetables</b></button>
+    <button class="cat" data-cat="fruits"><span>🍌</span><b>Fresh Fruits</b></button>
     <button class="cat" data-cat="exotics"><span>🥑</span><b>Exotics</b></button>
-    <button class="cat" data-cat="herbs"><span>🌿</span><b>Coriander<br>& Others</b></button>
-    <button class="cat" data-cat="cut"><span>🥗</span><b>Freshly Cut<br>& Sprouts</b></button>
+    <button class="cat" data-cat="herbs"><span>🌿</span><b>Coriander & Others</b></button>
+    <button class="cat" data-cat="cut"><span>🥗</span><b>Freshly Cut & Sprouts</b></button>
   </aside>
   <main class="content">
-    <section class="banner"><div><small>FRESH • QUALITY • EVERY DAY</small><h1>Fresh picks at best prices</h1><p>Get wholesome fruits & vegetables</p></div><div class="banner-art">🥬🍅🥕</div></section>
-    <div class="toolbar">
+    <section class="sale-hero"><div class="sale-copy"><small>RADHA FRESH MARKET</small><h1>Freshness delivered<br>to your doorstep!</h1><p>Farm fresh fruits & vegetables every day</p><a href="#shop">SHOP NOW <span>→</span></a></div><div class="hero-art">🥬 🍅 🥕 🍌</div><span class="spark s1">✦</span><span class="spark s2">✦</span></section>
+    <section class="offer-row" aria-label="Shop categories"><article class="offer-card offer-one"><small>FRESH DAILY</small><b>Vegetable<br>Essentials</b><span>🥦 🥕 🧅</span></article><article class="offer-card offer-two"><small>SWEET & JUICY</small><b>Seasonal<br>Fruits</b><span>🍎 🍇 🍊</span></article><article class="offer-card offer-three"><small>QUICK & EASY</small><b>Healthy<br>Choices</b><span>🥑 🥗 🍋</span></article></section>
+    <section class="strip-promos"><div>🏡 <span><b>Fresh from the market</b><small>Picked with care, delivered fresh</small></span></div><div>🛵 <span><b>Free home delivery</b><small>Airport Chokdi, Varsamedi</small></span></div></section>
+    <div class="toolbar" id="shop">
       <input id="desktopSearch" type="search" placeholder="Search products…">
-      <select id="sort"><option value="recommended">Sort: Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select>
+      <select id="sort"><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select>
       <select id="availability"><option value="all">All items</option><option value="available">In stock</option></select>
     </div>
+    <div class="deals-heading"><div><small>FRESH PICKS FOR YOU</small><h2>Lowest Price Deals</h2></div><span>GOOD FOOD. GOOD MOOD. ✨</span></div>
     <div class="section-title"><div><small id="categoryKicker">SHOP ALL</small><h2 id="categoryTitle">All products</h2></div><span id="resultCount"></span></div>
     <p id="message" class="message">Loading fresh products…</p>
     <div id="products" class="products"></div>
@@ -37,6 +40,7 @@
     <footer>© <span id="year"></span> Radha Fruit & Vegetables · Fresh • Healthy • Quality</footer>
   </main>
 </div>
+<nav class="bottom-nav" aria-label="Quick navigation"><a href="#top" class="nav-active"><span>⌂</span>Home</a><button id="navCategories" type="button"><span>▦</span>Categories</button><button id="navBasket" type="button"><span>🛒</span>Basket <i id="navCount">0</i></button></nav>
 <button class="cart-fab" id="cartOpen">🛒 <span id="cartCount">0</span></button>
 <div class="shade" id="shade"></div>
 <aside class="cart-panel" id="cartPanel">
@@ -49,9 +53,10 @@
     <textarea name="address" placeholder="Delivery address" required></textarea>
     <textarea name="notes" placeholder="Delivery notes (optional)"></textarea>
     <button type="submit">Place Order</button>
-    <small>Prices and availability are confirmed at checkout. UPI/COD options, if enabled in your order flow, will be shown separately.</small>
+    <small>Prices and availability are confirmed at checkout.</small>
   </form>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="shop.js"></script>
+<script>document.getElementById('navCategories').addEventListener('click',()=>document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'}));document.getElementById('navBasket').addEventListener('click',()=>document.getElementById('cartOpen').click());</script>
 </body></html>
