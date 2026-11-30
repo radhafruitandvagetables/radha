@@ -1,1 +1,57 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radha Fruit & Vegetables</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">🌿 <b>Radha<small>FRUIT & VEGETABLES</small></b></a><nav><a href="#shop">सामान</a><a href="#checkout">ऑर्डर</a><a href="admin.html">Admin</a></nav></header><section class="hero"><h1>ताज़गी हर दिन,<br>भरोसा हर बार!</h1><p>ताज़े फल और सब्जियाँ · FREE HOME DELIVERY</p><b>Airport Chokdi, Varsamedi, Anjar</b></section><main><h2 id="shop">हमारा ताज़ा सामान</h2><div class="tools"><input id="search" placeholder="सामान खोजें"><select id="category"><option value="all">सभी</option><option value="vegetables">सब्जियाँ</option><option value="fruits">फल</option></select></div><p id="message"></p><section id="products" class="products"></section><section id="checkout"><h2>आपका ऑर्डर</h2><div id="cartItems">कार्ट खाली है</div><b id="total">कुल ₹0</b><form id="checkoutForm"><input name="name" placeholder="नाम" required><input name="phone" type="tel" inputmode="numeric" placeholder="मोबाइल नंबर" required><textarea name="address" placeholder="पूरा पता" required></textarea><textarea name="notes" placeholder="निर्देश (वैकल्पिक)"></textarea><fieldset class="payment-options"><legend>भुगतान का तरीका चुनें</legend><label><input type="radio" name="payment_method" value="cod" checked> Cash on Delivery (COD)</label><label><input type="radio" name="payment_method" value="upi"> UPI Payment</label></fieldset><div id="upiBox" hidden><p><b>UPI ID:</b> <span id="upiIdText">8733042025@kotakbank</span> <button type="button" id="copyUpi">UPI ID कॉपी करें</button></p><img id="upiQr" alt="UPI QR Code" width="220" height="220"><p>अपने UPI ऐप से QR स्कैन करके भुगतान करें। भुगतान करने के बाद UPI ऐप में सफल भुगतान की पुष्टि करें।</p><a id="upiAppLink" href="#" class="upi-link">UPI ऐप खोलें</a><small>नोट: भुगतान की पुष्टि दुकान द्वारा की जाएगी। सिर्फ स्क्रीनशॉट से भुगतान Paid नहीं माना जाएगा।</small></div><button id="placeOrderBtn">ऑर्डर प्लेस करें</button></form></section><section><h2>संपर्क</h2><p>📞 8733042025 · radhafruitandvagetables@gmail.com</p><p>📍 Airport Chokdi, Varsamedi, Anjar, Gujarat</p></section><section class="policy-links"><h2>Policies</h2><details><summary>Terms & Conditions</summary><p>ऑर्डर ग्राहक द्वारा दी गई जानकारी के आधार पर स्वीकार किया जाएगा। सामान की उपलब्धता और अंतिम कीमत दुकान द्वारा पुष्टि के समय बताई जाएगी।</p></details><details><summary>Privacy Policy</summary><p>नाम, मोबाइल नंबर और डिलीवरी पता केवल ऑर्डर पूरा करने और ग्राहक से संपर्क करने के लिए उपयोग होंगे।</p></details><details><summary>Cancellation, Return & Refund Policy</summary><p>ऑर्डर तैयार होना शुरू होने से पहले रद्द करने के लिए दुकान से संपर्क करें। खराब, सड़ा हुआ या गलत सामान मिलने पर डिलीवरी के समय या यथाशीघ्र फोटो सहित संपर्क करें। जांच के बाद बदलने या रिफंड का निर्णय किया जाएगा।</p></details><details><summary>Delivery Policy</summary><p>Airport Chokdi, Varsamedi और आसपास के सेवा क्षेत्र में होम डिलीवरी उपलब्धता के अनुसार की जाएगी। डिलीवरी समय दुकान द्वारा पुष्टि किया जाएगा।</p></details></section></main><footer>© Radha Fruit & Vegetables</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="shop.js"></script></body></html>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191d">
+<meta name="description" content="Radha Fruit & Vegetables — ताज़े फल और सब्जियाँ, Free Home Delivery, Airport Chokdi, Varsamedi.">
+<title>Radha | Fruits & Vegetables</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">🌿</span><span><b>Radha</b><small>FRUITS & VEGETABLES</small></span></a>
+  <label class="location">📍 Delivering to <b>Airport Chokdi, Varsamedi</b></label>
+  <a class="share" href="https://wa.me/918733042025" aria-label="WhatsApp">☏</a>
+</header>
+<div class="mobile-search"><input id="search" type="search" placeholder="Search for fruits and vegetables…"></div>
+<div class="layout">
+  <aside class="sidebar" aria-label="Product categories">
+    <button class="cat active" data-cat="all"><span>🧺</span><b>All</b></button>
+    <button class="cat" data-cat="vegetables"><span>🥦</span><b>Fresh<br>Vegetables</b></button>
+    <button class="cat" data-cat="fruits"><span>🍌</span><b>Fresh<br>Fruits</b></button>
+    <button class="cat" data-cat="exotics"><span>🥑</span><b>Exotics</b></button>
+    <button class="cat" data-cat="herbs"><span>🌿</span><b>Coriander<br>& Others</b></button>
+    <button class="cat" data-cat="cut"><span>🥗</span><b>Freshly Cut<br>& Sprouts</b></button>
+  </aside>
+  <main class="content">
+    <section class="banner"><div><small>FRESH • QUALITY • EVERY DAY</small><h1>Fresh picks at best prices</h1><p>Get wholesome fruits & vegetables</p></div><div class="banner-art">🥬🍅🥕</div></section>
+    <div class="toolbar">
+      <input id="desktopSearch" type="search" placeholder="Search products…">
+      <select id="sort"><option value="recommended">Sort: Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select>
+      <select id="availability"><option value="all">All items</option><option value="available">In stock</option></select>
+    </div>
+    <div class="section-title"><div><small id="categoryKicker">SHOP ALL</small><h2 id="categoryTitle">All products</h2></div><span id="resultCount"></span></div>
+    <p id="message" class="message">Loading fresh products…</p>
+    <div id="products" class="products"></div>
+    <section class="delivery"><b>🛵 FREE HOME DELIVERY</b><span>Airport Chokdi, Varsamedi · Call / WhatsApp 8733042025</span></section>
+    <footer>© <span id="year"></span> Radha Fruit & Vegetables · Fresh • Healthy • Quality</footer>
+  </main>
+</div>
+<button class="cart-fab" id="cartOpen">🛒 <span id="cartCount">0</span></button>
+<div class="shade" id="shade"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head"><div><small>YOUR BASKET</small><h2>Your Cart</h2></div><button id="cartClose" class="close">×</button></div>
+  <div id="cartItems" class="cart-items">Your cart is empty.</div>
+  <div class="cart-total"><span>Subtotal</span><b id="total">₹0.00</b></div>
+  <form id="checkoutForm" class="checkout">
+    <input name="name" placeholder="Your name" required>
+    <input name="phone" type="tel" placeholder="Mobile number" required>
+    <textarea name="address" placeholder="Delivery address" required></textarea>
+    <textarea name="notes" placeholder="Delivery notes (optional)"></textarea>
+    <button type="submit">Place Order</button>
+    <small>Prices and availability are confirmed at checkout. UPI/COD options, if enabled in your order flow, will be shown separately.</small>
+  </form>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="shop.js"></script>
+</body></html>
