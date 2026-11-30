@@ -52,6 +52,19 @@
     <input name="phone" type="tel" placeholder="Mobile number" required>
     <textarea name="address" placeholder="Delivery address" required></textarea>
     <textarea name="notes" placeholder="Delivery notes (optional)"></textarea>
+    <fieldset class="payment-choice">
+      <legend>Payment Method / भुगतान का तरीका</legend>
+      <label><input type="radio" name="payment_method" value="cod" checked> Cash on Delivery (COD) — डिलीवरी पर भुगतान</label>
+      <label><input type="radio" name="payment_method" value="upi"> UPI Payment — QR Code से भुगतान</label>
+    </fieldset>
+    <section id="upiPaymentBox" class="upi-payment" hidden>
+      <h3>UPI से भुगतान करें</h3>
+      <p>नीचे दिया गया QR Code किसी भी UPI ऐप से scan करें।</p>
+      <img src="./upi-qr.png" alt="Radha Fruit and Vegetables UPI QR Code" class="upi-qr">
+      <p><b>UPI ID:</b> <span id="radhaUpiId">8733042025@kotakbank</span>
+        <button type="button" id="copyUpiId">Copy UPI ID</button></p>
+      <small>भुगतान करने के बाद Place Order दबाएँ। आपका ऑर्डर UPI payment verification pending के रूप में दर्ज होगा। भुगतान की पुष्टि दुकान द्वारा की जाएगी।</small>
+    </section>
     <button type="submit">Place Order</button>
     <small>Prices and availability are confirmed at checkout.</small>
   </form>

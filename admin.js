@@ -157,6 +157,7 @@ async function orders() {
     <article class="order-card">
       <b>Order #${esc(o.order_number)}</b> · ${esc(o.customer_name)} · ${esc(o.customer_phone)}
       <p>${esc(o.delivery_address)}</p>
+      ${o.notes ? `<p><b>Payment / Notes:</b> ${esc(o.notes).replace(/\n/g, '<br>')}</p>` : ''}
       <ul>${(o.order_items || []).map(i => `
         <li>${esc(i.product_name_hi)} × ${esc(i.quantity)} ${esc(i.unit)} — ₹${esc(i.line_total)}</li>
       `).join('')}</ul>
