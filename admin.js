@@ -9,6 +9,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, x => ({
 
 let ps = [];
 let orderAlertChannel = null;
+let radhaServiceWorker = null;
+
+async function registerRadhaServiceWorker() {
+  if (!('serviceWorker' in navigator)) throw new Error('इस Chrome में Service Worker उपलब्ध नहीं है।');
+  radhaServiceWorker = await navigator.serviceWorker.register('./sw.js');
+  await navigator.serviceWorker.ready;
+  return radhaServiceWorker;
+}
 
 async function check() {
   if (!db) {
@@ -175,10 +183,18 @@ $('#enableNotifications').onclick = async () => {
     msg.textContent = 'इस browser में notifications उपलब्ध नहीं हैं।';
     return;
   }
-  const permission = await Notification.requestPermission();
-  msg.textContent = permission === 'granted'
-    ? 'Browser notification अनुमति मिल गई। Admin Panel खुला रखें।'
-    : 'Permission नहीं मिली। Chrome Site Settings में Notifications को Allow करें।';
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') {
+      msg.textContent = 'Permission नहीं मिली। Chrome Site Settings में Notifications को Allow करें।';
+      return;
+    }
+    await registerRadhaServiceWorker();
+    msg.textContent = 'Notification अनुमति और Service Worker चालू हैं। Admin Panel खुला रखें।';
+  } catch (err) {
+    console.error(err);
+    msg.textContent = 'Notification setup error: ' + (err.message || err);
+  }
 };
 
 function startOrderAlerts() {
@@ -202,14 +218,19 @@ function startOrderAlerts() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        const notice = new Notification('Radha: नया ऑर्डर मिला!', {
-          body: `Order #${order.order_number ?? ''} · ${order.customer_name ?? 'Customer'} · ₹${order.subtotal ?? ''}`,
-          tag: `radha-order-${order.id ?? Date.now()}`
-        });
-        notice.onclick = () => {
-          window.focus();
-          notice.close();
-        };
+        try {
+          const registration = radhaServiceWorker || await registerRadhaServiceWorker();
+          await registration.showNotification('Radha: नया ऑर्डर मिला!', {
+            body: `Order #${order.order_number ?? ''} · ${order.customer_name ?? 'Customer'} · ₹${order.subtotal ?? ''}`,
+            icon: './favicon.ico',
+            tag: `radha-order-${order.id ?? Date.now()}`,
+            data: { url: './admin.html' },
+            vibrate: [200, 100, 200]
+          });
+        } catch (err) {
+          console.error('Notification error:', err);
+          $('#notificationMsg').textContent = 'Notification error: ' + (err.message || err);
+        }
       }
     })
     .subscribe(status => {
