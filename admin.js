@@ -101,8 +101,8 @@ async function products() {
   ps = result.data || [];
   $('#adminProducts').innerHTML = ps.map(p => `
     <div>
-      <b>${esc(p.name_hi)}</b> · ₹${p.price ?? '—'} · ${esc(p.unit || '1 kg')}
-      · Stock ${esc(p.stock)} · ${p.is_active ? 'Visible' : 'Hidden'}
+      <b>${esc(p.name_hi)}</b> · ₹${p.price ?? '—'} / ${p.selling_type === 'piece' ? '1 piece' : (p.category === 'vegetables' ? '250 g' : '500 g')}
+      · Stock ${esc(p.stock)} ${p.selling_type === 'piece' ? 'pcs' : 'kg'} · ${p.is_active ? 'Visible' : 'Hidden'}
       <button data-edit="${p.id}">Edit</button>
       <button data-toggle="${p.id}">${p.is_active ? 'Hide' : 'Show'}</button>
       <button data-delete="${p.id}">Delete</button>
@@ -117,8 +117,9 @@ $('#adminProducts').onclick = async e => {
 
   if (e.target.dataset.edit) {
     const f = $('#productForm');
-    ['id', 'name_hi', 'name_en', 'category', 'price', 'unit', 'stock']
+    ['id', 'name_hi', 'name_en', 'category', 'price', 'unit', 'stock', 'selling_type']
       .forEach(k => f.elements[k].value = product[k] ?? '');
+    f.elements.selling_type.value = product.selling_type || 'weight';
     f.elements.is_active.checked = product.is_active;
     return;
   }
@@ -146,7 +147,9 @@ $('#productForm').onsubmit = async e => {
     name_en: f.get('name_en'),
     category: f.get('category'),
     price: f.get('price') === '' ? null : Number(f.get('price')),
-    unit: (f.get('unit') || '1 kg').trim(),
+    unit: f.get('selling_type') === 'piece' ? 'piece' : 'kg',
+    selling_type: f.get('selling_type') || 'weight',
+    base_unit_grams: f.get('selling_type') === 'piece' ? 1 : (f.get('category') === 'vegetables' ? 250 : 500),
     stock: Number(f.get('stock')),
     is_active: f.has('is_active')
   };
@@ -185,7 +188,7 @@ async function orders() {
       <p>${esc(o.delivery_address)}</p>
       ${o.notes ? `<p><b>Payment / Notes:</b> ${esc(o.notes).replace(/\n/g, '<br>')}</p>` : ''}
       <ul>${(o.order_items || []).map(i => `
-        <li>${esc(i.product_name_hi)} × ${esc(i.quantity)} ${esc(i.unit)} — ₹${esc(i.line_total)}</li>
+        <li>${esc(i.product_name_hi)} × ${esc(i.quantity)} ${i.pack_grams ? (i.pack_grams >= 1000 ? (i.pack_grams/1000)+' kg' : i.pack_grams+' g') : esc(i.unit)} — ₹${esc(i.line_total)}</li>
       `).join('')}</ul>
       <p>Items: ₹${esc(o.items_subtotal ?? o.subtotal)} · Service: ₹${esc(o.service_charge ?? 0)} · Night: ₹${esc(o.night_fee ?? 0)}</p>
       <b>Grand Total ₹${esc(o.subtotal)}</b>
