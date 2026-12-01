@@ -14,3 +14,18 @@
 .pack-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;border:1px solid #d9e2d8;border-radius:10px;background:#fff;color:#20352a;cursor:pointer;font:inherit;text-align:left}
 .pack-option b{font-size:13px}.pack-option span{font-weight:700;font-size:14px}.pack-option small{font-size:10px;color:#16834b;font-weight:800}
 .pack-option:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Welcome banner */
+.welcome-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:22px;margin:16px auto 6px;width:min(1240px,calc(100% - 36px));min-height:190px;padding:25px 28px;border-radius:22px;background:linear-gradient(120deg,#174c35 0%,#236c45 55%,#398653 100%);color:#fff;box-shadow:0 10px 26px #174c3526}
+.welcome-banner:before,.welcome-banner:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:210px;height:210px;right:-55px;top:-115px}
+.welcome-banner:after{width:150px;height:150px;right:55px;top:auto;bottom:-115px}
+.welcome-content{position:relative;z-index:1;text-align:center;max-width:760px}
+.welcome-eyebrow{display:inline-block;color:#ffe19a;font-size:11px;font-weight:800;letter-spacing:2px}
+.welcome-content h1{margin:8px 0;font-size:clamp(23px,4vw,36px);line-height:1.2;color:#fff}
+.welcome-content p{margin:8px 0 16px;color:#f2fff4;font-size:15px}
+.welcome-cta{display:inline-flex;align-items:center;gap:12px;background:#ffd36b;color:#352714;padding:11px 20px;border-radius:999px;font-weight:800;box-shadow:0 4px 12px #0002}
+.welcome-cta span{font-size:19px;line-height:1}
+.welcome-fruit{font-size:clamp(28px,5vw,46px);white-space:nowrap;position:relative;z-index:1}
+.delivery-location b{overflow-wrap:anywhere}
+@media(max-width:650px){.welcome-banner{min-height:190px;padding:24px 16px;margin-top:12px;flex-direction:column;gap:5px}.welcome-fruit{font-size:30px}.welcome-content h1{font-size:25px}.welcome-content p{font-size:14px}.delivery-location b{font-size:12px}.topbar{gap:10px}.brand{min-width:105px}.brand b{font-size:22px}.brand small{font-size:7px;letter-spacing:1px}}

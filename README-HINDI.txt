@@ -14,7 +14,7 @@
 व्यवसाय: Radha Fruit & Vegetables
 Phone/WhatsApp: 8733042025
 Email: radhafruitandvagetables@gmail.com
-Address: Airport Chokdi, Varsamedi, Gandhidham, Gujarat
+Address: Bagheshree Complex, Near Akshram School, Airport Chokdi, Varsamedi, Anjar, Gujarat, India
 Free Home Delivery
 
 ध्यान दें: 76 उत्पादों की कीमत NULL और stock 0 रखा गया है; वास्तविक कीमत/स्टॉक Admin Panel से भरना होगा. यह सुरक्षा के लिए जरूरी है. ग्राहक checkout तभी कर पाएँगे जब कीमत और पर्याप्त stock उपलब्ध होगा.
