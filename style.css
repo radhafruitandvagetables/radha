@@ -5,3 +5,6 @@
 .payment-choice,.upi-payment{border:1px solid #eadfc9;border-radius:14px;padding:14px;margin:12px 0;background:#fffdf7}.payment-choice legend{font-weight:700;padding:0 6px}.payment-choice label{display:block;margin:10px 0;line-height:1.5}.payment-choice input{margin-right:8px}.upi-payment h3{margin:4px 0 8px}.upi-qr{display:block;width:min(100%,280px);height:auto;margin:12px auto;border:1px solid #eee;border-radius:10px}.upi-payment p{overflow-wrap:anywhere}.upi-payment button{padding:7px 10px;border:1px solid #d7c7a7;border-radius:8px;background:#fff}
 
 .policy-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.policy-links a{color:#6f5a3b;text-decoration:underline;font-size:12px}.terms-accept{display:block;font-size:12px;line-height:1.5;color:#5f5546;padding:8px 2px}.terms-accept input{margin-right:6px}.terms-accept a{color:#126c43}
+
+/* Checkout fee breakdown */
+.fee-breakdown{padding:8px 16px;font-size:14px;color:#39443c}.fee-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.fee-grand{font-weight:800;border-top:1px solid #dfe5df;margin-top:6px;padding-top:9px;color:#18251b}

@@ -187,7 +187,8 @@ async function orders() {
       <ul>${(o.order_items || []).map(i => `
         <li>${esc(i.product_name_hi)} × ${esc(i.quantity)} ${esc(i.unit)} — ₹${esc(i.line_total)}</li>
       `).join('')}</ul>
-      <b>Total ₹${esc(o.subtotal)}</b>
+      <p>Items: ₹${esc(o.items_subtotal ?? o.subtotal)} · Service: ₹${esc(o.service_charge ?? 0)} · Night: ₹${esc(o.night_fee ?? 0)}</p>
+      <b>Grand Total ₹${esc(o.subtotal)}</b>
       <select data-status="${o.id}">
         ${['pending','confirmed','preparing','out_for_delivery','delivered','cancelled']
           .map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
