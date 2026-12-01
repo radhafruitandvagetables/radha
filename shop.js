@@ -8,6 +8,8 @@ function group(p){let c=(p.category||'').toLowerCase(),s=(p.name_en+' '+p.name_h
 function isPiece(p){return p.selling_type==='piece'||/piece|pc|पीस/i.test(p.unit||'')}
 function packOptions(p){
  if(isPiece(p))return [{grams:0,label:'1 Piece',mult:1,discount:0}];
+ const isGinger=/ginger|अदरक/i.test((p.name_en||'')+' '+(p.name_hi||''));
+ if(isGinger)return [250,500,1000,2000,5000].map(g=>({grams:g,label:g>=1000?(g/1000)+' kg':g+' g',mult:g/Number(p.base_unit_grams||500),discount:g===5000?5:0}));
  return group(p)==='vegetables'?[250,500,1000,2000,5000,10000].map(g=>({grams:g,label:g>=1000?(g/1000)+' kg':g+' g',mult:g/Number(p.base_unit_grams||250),discount:g===10000?10:0})):
  [500,1000,2000,5000].map(g=>({grams:g,label:g>=1000?(g/1000)+' kg':g+' g',mult:g/Number(p.base_unit_grams||500),discount:g===5000?5:0}));
 }
@@ -18,7 +20,7 @@ function stockUsed(p,grams,qty){return isPiece(p)?qty:qty*grams/1000}
 function visible(){let q=($('#search').value||$('#desktopSearch').value||'').trim().toLowerCase(),sort=$('#sort').value,stock=$('#availability').value;let a=products.filter(p=>(active==='all'||group(p)===active)&&(`${p.name_hi} ${p.name_en||''}`).toLowerCase().includes(q)&&(stock!=='available'||Number(p.stock)>0));if(sort==='name')a.sort((x,y)=>(x.name_en||'').localeCompare(y.name_en||''));if(sort==='price-low')a.sort((x,y)=>(x.price??1e12)-(y.price??1e12));if(sort==='price-high')a.sort((x,y)=>(y.price??-1)-(x.price??-1));return a}
 function draw(){let a=visible();$('#categoryTitle').textContent=categories[active].title;$('#categoryKicker').textContent=categories[active].kicker;$('#resultCount').textContent=a.length+' items';$('#products').innerHTML=a.map(p=>{let opts=packOptions(p),unitPrice=p.price==null?null:Number(p.price);return `<article class="product"><div class="product-photo">${p.image_url?`<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name_en||p.name_hi)}">`:`<span class="placeholder">${emoji(p)}</span>`}</div><h3>${esc(p.name_en||p.name_hi)}${p.name_en&&p.name_hi?` <span style="color:#aeb5b0;font-weight:400">(${esc(p.name_hi)})</span>`:''}</h3><div class="meta">${Number(p.stock)>0?'● In stock':'Currently unavailable'}</div><div class="pack-options">${opts.map(o=>{let pr=unitPrice==null?null:priceFor(p,o);let used=isPiece(p)?1:o.grams/1000;let available=Number(p.stock)>=used;return `<button class="pack-option" data-add="${esc(p.id)}" data-grams="${o.grams}" ${pr==null||!available?'disabled':''}><b>${o.label}</b><span>${pr==null?'Price soon':'₹'+pr.toFixed(2)}</span>${o.discount?`<small>${o.discount}% OFF</small>`:''}</button>`}).join('')}</div></article>`}).join('')||'<p class="message">इस category में अभी कोई product नहीं है। Admin Panel से सामान जोड़ सकते हैं।</p>';$('#message').textContent='';cartDraw()}
 function feeBreakdown(itemsSubtotal, at = new Date()) {
- const serviceCharge=itemsSubtotal<=150?45:itemsSubtotal<200?30:itemsSubtotal<500?25:0;
+ const serviceCharge=itemsSubtotal<=250?30:itemsSubtotal<=499?15:0;
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(at);
  const hour=Number(parts.find(x=>x.type==='hour').value),minute=Number(parts.find(x=>x.type==='minute').value),minutes=hour*60+minute;
  const nightFee=(minutes>=23*60||minutes<6*60)?30:0;
