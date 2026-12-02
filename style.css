@@ -49,16 +49,57 @@ body.welcome-open{overflow:hidden}
 @media(max-width:480px){.welcome-dialog{padding:27px 18px 20px;border-radius:22px}.welcome-dialog-fruit{font-size:34px}.welcome-dialog>p:not(.welcome-dialog-eyebrow){font-size:14px}.welcome-dialog-cta{font-size:13px;padding:12px 16px}}
 
 
-/* Mobile checkout scrolling: keep UPI QR and UPI ID reachable */
-.cart-panel{overflow:hidden}
-.cart-items{flex:0 1 14vh;min-height:42px;max-height:18vh}
-.cart-total,.fee-breakdown{flex-shrink:0}
-.checkout{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.upi-payment{min-width:0}
-.upi-qr{max-width:min(280px,100%);height:auto}
-@media(max-width:650px){
-  .cart-panel{height:100dvh;padding:14px}
-  .cart-items{flex:0 1 12vh;max-height:15vh}
-  .checkout{gap:9px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-  .checkout textarea{min-height:58px}
+/* FINAL MOBILE FIX: make the entire cart drawer scroll, including UPI QR */
+@media (max-width: 650px) {
+  #cartPanel.cart-panel {
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  #cartPanel .cart-head,
+  #cartPanel .cart-total,
+  #cartPanel .fee-breakdown {
+    flex: 0 0 auto !important;
+  }
+  #cartPanel #cartItems.cart-items {
+    flex: 0 0 auto !important;
+    max-height: 13vh !important;
+    overflow-y: auto !important;
+  }
+  #cartPanel #checkoutForm.checkout {
+    display: grid !important;
+    flex: 0 0 auto !important;
+    min-height: max-content !important;
+    overflow: visible !important;
+    width: 100% !important;
+    padding-bottom: 24px !important;
+  }
+  #cartPanel #upiPaymentBox.upi-payment:not([hidden]) {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #cartPanel #upiPaymentBox .upi-qr {
+    display: block !important;
+    width: min(260px, 82vw) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 12px auto !important;
+  }
+  #cartPanel .payment-choice,
+  #cartPanel .upi-payment {
+    flex-shrink: 0 !important;
+  }
 }
