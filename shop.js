@@ -80,9 +80,36 @@ $('#checkoutForm').onsubmit=async e=>{
  let method=f.get('payment_method')||'upi';if(method==='cod'&&!codEnabled)return alert('अभी Cash on Delivery उपलब्ध नहीं है। कृपया UPI चुनें।');
  let paymentNote=method==='upi'?'[PAYMENT: UPI | STATUS: PENDING VERIFICATION]':'[PAYMENT: CASH ON DELIVERY]',customerNotes=String(f.get('notes')||'').trim(),combinedNotes=[paymentNote,customerNotes].filter(Boolean).join('\n');
  let total=[...cart].reduce((s,[k,n])=>s+(lineDetails(k,n)?.price||0)*n,0),fees=feeBreakdown(total);
+ let orderLines=[...cart].map(([k,n])=>{let d=lineDetails(k,n);return d?`- ${d.p.name_hi||d.p.name_en} (${d.p.name_en||''}) | ${d.opt.label} x ${n} = Rs. ${(d.price*n).toFixed(2)}`:''}).filter(Boolean);
+ const waTab=window.open('about:blank','_blank');
  let {data,error}=await db.rpc('place_order',{p_customer_name:f.get('name'),p_customer_phone:f.get('phone'),p_delivery_address:f.get('address'),p_notes:combinedNotes,p_items:items});
- if(error)return alert('Order नहीं हुआ: '+error.message);
- alert('Order सफल! Order #'+(data?.order_number||'')+'\nItems: ₹'+Number(data?.items_subtotal??fees.itemsSubtotal).toFixed(2)+'\nService Charge: ₹'+(data?.service_charge??fees.serviceCharge)+'\nLate Night Fee: ₹'+(data?.night_fee??fees.nightFee)+'\nGrand Total: ₹'+Number(data?.grand_total??fees.grandTotal).toFixed(2)+'\nPayment: '+(method==='upi'?'UPI — पुष्टि बाकी':'Cash on Delivery'));
+ if(error){if(waTab)waTab.close();return alert('Order नहीं हुआ: '+error.message);}
+ const orderNo=data?.order_number||'';
+ const itemsSubtotal=Number(data?.items_subtotal??fees.itemsSubtotal);
+ const serviceCharge=Number(data?.service_charge??fees.serviceCharge);
+ const nightFee=Number(data?.night_fee??fees.nightFee);
+ const grandTotal=Number(data?.grand_total??fees.grandTotal);
+ const waMessage=[
+   'NEW ORDER - Radha Fruit & Vegetables',
+   'Order No: '+orderNo,
+   'Customer: '+String(f.get('name')||''),
+   'Phone: '+String(f.get('phone')||''),
+   'Delivery Address: '+String(f.get('address')||''),
+   '',
+   'ORDER ITEMS:',
+   ...orderLines,
+   '',
+   'Items Subtotal: Rs. '+itemsSubtotal.toFixed(2),
+   'Service Charge: Rs. '+serviceCharge.toFixed(2),
+   'Night Fee: Rs. '+nightFee.toFixed(2),
+   'Grand Total: Rs. '+grandTotal.toFixed(2),
+   'Payment: '+(method==='upi'?'UPI (verification pending)':'Cash on Delivery'),
+   'Customer Notes: '+customerNotes
+ ].join('\n');
+ const waUrl='https://wa.me/918733042025?text='+encodeURIComponent(waMessage);
+ if(waTab){waTab.location.href=waUrl;}
+ else{alert('Order सफल! Order #'+orderNo+'\nWhatsApp अपने आप नहीं खुला। कृपया WhatsApp पर 8733042025 खोलें।');}
+ alert('Order सफल! Order #'+orderNo+'\nWhatsApp खुलेगा। पूरी जानकारी भेजने के लिए Send दबाएँ।');
  cart.clear();cartDraw();e.target.reset();$('#upiPaymentBox').hidden=true;openCart(false);load();
 };
 document.querySelectorAll('input[name="payment_method"]').forEach(r=>r.addEventListener('change',()=>{$('#upiPaymentBox').hidden=document.querySelector('input[name="payment_method"]:checked').value!=='upi'}));
