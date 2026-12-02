@@ -9,6 +9,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeDialogTitle">
+  <div class="welcome-dialog">
+    <div class="welcome-dialog-fruit" aria-hidden="true">🍎 🍌 🥬 🍅</div>
+    <p class="welcome-dialog-eyebrow">FRESHNESS • QUALITY • TRUST</p>
+    <h1 id="welcomeDialogTitle">Welcome to<br><span>Radha Fruit &amp; Vegetables!</span></h1>
+    <p>आपका स्वागत है! ताज़े फल और ताज़ी सब्ज़ियाँ, अब आपके घर तक।</p>
+    <strong>Freshness हर दिन, भरोसा हर बार! ❤️</strong>
+    <a class="welcome-dialog-cta" href="#shop" id="welcomeShopNow">Shop Now – अभी खरीदारी करें <span>→</span></a>
+    <button class="welcome-dialog-close" type="button" id="welcomeClose">बाद में देखें</button>
+  </div>
+</div>
 <header class="topbar">
   <a class="brand" href="#top"><span class="brand-icon">🌿</span><span><b>Radha</b><small>FRUITS & VEGETABLES</small></span></a>
   <div class="delivery-location"><small>Delivering to</small><b>📍 Bagheshree Complex, Near Akshram School, Airport Chokdi, Varsamedi, Anjar</b><span>Delivery available</span></div>
@@ -20,11 +31,12 @@
   <div class="welcome-content">
     <span class="welcome-eyebrow">FRESHNESS • QUALITY • TRUST</span>
     <h1>Welcome to Radha Fruit &amp; Vegetables</h1>
-    <p>ताज़े फल और सब्ज़ियाँ, अब आपकी ऑनलाइन शॉप पर!</p>
-    <a href="#shop" class="welcome-cta">आज ही ऑर्डर करें <span>→</span></a>
+    <p>आपका स्वागत है! ताज़े फल और ताज़ी सब्ज़ियाँ, अब आपके घर तक।</p>
+    <strong class="welcome-tagline">Freshness हर दिन, भरोसा हर बार! ❤️</strong>
+    <a href="#shop" class="welcome-cta">Shop Now – अभी खरीदारी करें <span>→</span></a>
   </div>
 </section>
-\n<div class="mobile-search"><span>⌕</span><input id="search" type="search" placeholder='Search "tomato", fruits & vegetables'></div>
+<div class="mobile-search"><span>⌕</span><input id="search" type="search" placeholder='Search "tomato", fruits & vegetables'></div>
 <div class="layout">
   <aside class="sidebar" id="categories" aria-label="Product categories">
     <button class="cat active" data-cat="all"><span>🧺</span><b>All</b></button>
@@ -84,5 +96,7 @@
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="shop.js"></script>
-<script>document.getElementById('navCategories').addEventListener('click',()=>document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'}));document.getElementById('navBasket').addEventListener('click',()=>document.getElementById('cartOpen').click());</script>
+<script>
+(()=>{const overlay=document.getElementById('welcomeOverlay');const close=()=>{overlay.classList.add('is-hidden');document.body.classList.remove('welcome-open')};document.body.classList.add('welcome-open');document.getElementById('welcomeClose').addEventListener('click',close);document.getElementById('welcomeShopNow').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.classList.contains('is-hidden'))close()})})();
+document.getElementById('navCategories').addEventListener('click',()=>document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'}));document.getElementById('navBasket').addEventListener('click',()=>document.getElementById('cartOpen').click());</script>
 </body></html>
