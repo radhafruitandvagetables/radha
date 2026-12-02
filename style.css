@@ -47,3 +47,18 @@ body.welcome-open{overflow:hidden}
 .welcome-dialog-cta span{font-size:20px}.welcome-dialog-close{margin-top:14px;padding:7px 14px;border:0;background:transparent;color:#e5f3e8;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px;position:relative}
 .welcome-tagline{display:block;color:#ffedc5;margin:-5px 0 14px;font-size:13px}
 @media(max-width:480px){.welcome-dialog{padding:27px 18px 20px;border-radius:22px}.welcome-dialog-fruit{font-size:34px}.welcome-dialog>p:not(.welcome-dialog-eyebrow){font-size:14px}.welcome-dialog-cta{font-size:13px;padding:12px 16px}}
+
+
+/* Mobile checkout scrolling: keep UPI QR and UPI ID reachable */
+.cart-panel{overflow:hidden}
+.cart-items{flex:0 1 14vh;min-height:42px;max-height:18vh}
+.cart-total,.fee-breakdown{flex-shrink:0}
+.checkout{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.upi-payment{min-width:0}
+.upi-qr{max-width:min(280px,100%);height:auto}
+@media(max-width:650px){
+  .cart-panel{height:100dvh;padding:14px}
+  .cart-items{flex:0 1 12vh;max-height:15vh}
+  .checkout{gap:9px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .checkout textarea{min-height:58px}
+}
