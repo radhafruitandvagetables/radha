@@ -95,7 +95,7 @@
   </form>
 </aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script><script src="shop.js"></script>
+<script src="config.js"></script><script src="shop.js?v=20261202-2"></script>
 <script>
 (()=>{const overlay=document.getElementById('welcomeOverlay');const close=()=>{overlay.classList.add('is-hidden');document.body.classList.remove('welcome-open')};document.body.classList.add('welcome-open');document.getElementById('welcomeClose').addEventListener('click',close);document.getElementById('welcomeShopNow').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.classList.contains('is-hidden'))close()})})();
 document.getElementById('navCategories').addEventListener('click',()=>document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'}));document.getElementById('navBasket').addEventListener('click',()=>document.getElementById('cartOpen').click());</script>

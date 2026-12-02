@@ -19,7 +19,39 @@ function parseKey(k){let a=String(k).split('|');return {id:a[0],grams:Number(a[1
 function stockUsed(p,grams,qty){return isPiece(p)?qty:qty*grams/1000}
 const vegetablePriority=[/potato|आलू/i,/onion|प्याज|प्याज़/i,/tomato|टमाटर/i,/green chilli|green chili|हरी मिर्च|hari mirch/i,/ginger|अदरक/i,/coriander|हरा धनिया|धनिया/i];
 function vegetableRank(p){let s=(p.name_en||'')+' '+(p.name_hi||'');let i=vegetablePriority.findIndex(rx=>rx.test(s));return i<0?vegetablePriority.length:i}
-function visible(){let q=($('#search').value||$('#desktopSearch').value||'').trim().toLowerCase(),sort=$('#sort').value,stock=$('#availability').value;let a=products.filter(p=>(active==='all'||group(p)===active)&&(`${p.name_hi} ${p.name_en||''}`).toLowerCase().includes(q)&&(stock!=='available'||Number(p.stock)>0));if(active==='all'){const categoryRank={vegetables:0,fruits:1,exotics:2,herbs:3,cut:4};a.sort((x,y)=>{let gx=group(x),gy=group(y),d=(categoryRank[gx]??9)-(categoryRank[gy]??9);if(d)return d;if(gx==='vegetables')return vegetableRank(x)-vegetableRank(y);return 0});return a}if(active==='vegetables'){a.sort((x,y)=>vegetableRank(x)-vegetableRank(y));let priority=a.filter(p=>vegetableRank(p)<vegetablePriority.length),rest=a.filter(p=>vegetableRank(p)===vegetablePriority.length);if(sort==='name')rest.sort((x,y)=>(x.name_en||'').localeCompare(y.name_en||''));if(sort==='price-low')rest.sort((x,y)=>(x.price??1e12)-(y.price??1e12));if(sort==='price-high')rest.sort((x,y)=>(y.price??-1)-(x.price??-1));return [...priority,...rest]}if(sort==='name')a.sort((x,y)=>(x.name_en||'').localeCompare(y.name_en||''));if(sort==='price-low')a.sort((x,y)=>(x.price??1e12)-(y.price??1e12));if(sort==='price-high')a.sort((x,y)=>(y.price??-1)-(x.price??-1));return a}
+function visible(){
+ let q=($('#search').value||$('#desktopSearch').value||'').trim().toLowerCase(),sort=$('#sort').value,stock=$('#availability').value;
+ let a=products.filter(p=>(active==='all'||group(p)===active)&&(`${p.name_hi} ${p.name_en||''}`).toLowerCase().includes(q)&&(stock!=='available'||Number(p.stock)>0));
+ if(active==='all'){
+   const allRank=p=>{
+     const g=group(p);
+     if(g==='vegetables'||g==='herbs'||g==='cut') return 0;
+     if(g==='fruits') return 1;
+     if(g==='exotics') return 2;
+     return 3;
+   };
+   a.sort((x,y)=>{
+     const d=allRank(x)-allRank(y);
+     if(d!==0)return d;
+     const rx=vegetableRank(x),ry=vegetableRank(y);
+     if(allRank(x)===0 && rx!==ry)return rx-ry;
+     return 0;
+   });
+   return a;
+ }
+ if(active==='vegetables'){
+   a.sort((x,y)=>vegetableRank(x)-vegetableRank(y));
+   let priority=a.filter(p=>vegetableRank(p)<vegetablePriority.length),rest=a.filter(p=>vegetableRank(p)===vegetablePriority.length);
+   if(sort==='name')rest.sort((x,y)=>(x.name_en||'').localeCompare(y.name_en||''));
+   if(sort==='price-low')rest.sort((x,y)=>(x.price??1e12)-(y.price??1e12));
+   if(sort==='price-high')rest.sort((x,y)=>(y.price??-1)-(x.price??-1));
+   return [...priority,...rest];
+ }
+ if(sort==='name')a.sort((x,y)=>(x.name_en||'').localeCompare(y.name_en||''));
+ if(sort==='price-low')a.sort((x,y)=>(x.price??1e12)-(y.price??1e12));
+ if(sort==='price-high')a.sort((x,y)=>(y.price??-1)-(x.price??-1));
+ return a;
+}
 function draw(){let a=visible();$('#categoryTitle').textContent=categories[active].title;$('#categoryKicker').textContent=categories[active].kicker;$('#resultCount').textContent=a.length+' items';$('#products').innerHTML=a.map(p=>{let opts=packOptions(p),unitPrice=p.price==null?null:Number(p.price);return `<article class="product"><div class="product-photo">${p.image_url?`<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name_en||p.name_hi)}">`:`<span class="placeholder">${emoji(p)}</span>`}</div><h3>${esc(p.name_en||p.name_hi)}${p.name_en&&p.name_hi?` <span style="color:#aeb5b0;font-weight:400">(${esc(p.name_hi)})</span>`:''}</h3><div class="meta">${Number(p.stock)>0?'● In stock':'Currently unavailable'}</div><div class="pack-options">${opts.map(o=>{let pr=unitPrice==null?null:priceFor(p,o);let used=isPiece(p)?1:o.grams/1000;let available=Number(p.stock)>=used;return `<button class="pack-option" data-add="${esc(p.id)}" data-grams="${o.grams}" ${pr==null||!available?'disabled':''}><b>${o.label}</b><span>${pr==null?'Price soon':'₹'+pr.toFixed(2)}</span>${o.discount?`<small>${o.discount}% OFF</small>`:''}</button>`}).join('')}</div></article>`}).join('')||'<p class="message">इस category में अभी कोई product नहीं है। Admin Panel से सामान जोड़ सकते हैं।</p>';$('#message').textContent='';cartDraw()}
 function feeBreakdown(itemsSubtotal, at = new Date()) {
  const serviceCharge=itemsSubtotal<=250?30:itemsSubtotal<=499?15:0;
